@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default async function Page({searchParams}:{searchParams:Promise<{kind?:string}>}){const {kind}=await searchParams;return <section className="container kian-message"><h1>{kind==="Audio"?"صوت و پادکست":kind==="Video"?"فیلم و سریال":"کتابخانه رسانه"}</h1><p>نمایش محتوا پس از اتصال حساب کاربری و انتخاب مرکز فعال می‌شود.</p><Link className="theme-btn" href="/login">ورود به حساب</Link></section>}

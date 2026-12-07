@@ -1,0 +1,5 @@
+"use client";
+import {useState} from "react";
+import Link from "next/link";
+import {Menu,X,Play,Search} from "lucide-react";
+export default function Header(){const [open,setOpen]=useState(false);return <header className="header kian-header"><div className="main-navigation"><nav aria-label="ناوبری اصلی" className="navbar"><div className="container kian-nav"><Link href="/" className="kian-logo"><Play fill="currentColor" size={25}/>KIAN<span>PLAY</span></Link><button className="kian-menu" type="button" aria-expanded={open} aria-controls="portal-links" aria-label="منو" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><div id="portal-links" className={"kian-links "+(open?"expanded":"")}><Link href="/" onClick={()=>setOpen(false)}>خانه</Link><Link href="/browse?kind=Video" onClick={()=>setOpen(false)}>فیلم و سریال</Link><Link href="/browse?kind=Audio" onClick={()=>setOpen(false)}>صوت و پادکست</Link><Link href="/browse" onClick={()=>setOpen(false)}><Search size={18}/> جست‌وجو</Link></div><Link href="/login" className="theme-btn kian-login">ورود</Link></div></nav></div></header>}
