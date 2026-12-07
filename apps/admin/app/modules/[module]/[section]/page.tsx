@@ -4,13 +4,15 @@ import {centers,pageNumber,members,roles,permissions,assignments,audit} from "..
 import {notFound} from "next/navigation";
 import {modules} from "../../../../components/modules";
 import {CenterForm,MemberForm,RoleForm,PermissionEditor,AssignmentForm,RevokeForm} from "../../../../components/access-forms";
+import {contents,categories,statuses} from "../../../../lib/media";
+import {Studio,CategoryStudio} from "../../../../components/media-studio";
 import {Workspace} from "../../../../components/workspace";
-export default async function Page({params,searchParams}:{params:Promise<{module:string;section:string}>;searchParams:Promise<{page?:string}>}){
+export default async function Page({params,searchParams}:{params:Promise<{module:string;section:string}>;searchParams:Promise<{page?:string;status?:string}>}){
  const {module,section}=await params;
  const item=modules.find(m=>m.en.toLowerCase()===module);
  if(!item||!item.sections.some((_,i)=>String(i+1)===section))notFound();
  const {session,context}=await requireContext();
- const page=pageNumber((await searchParams).page);
+ const q=await searchParams;const page=pageNumber(q.page);
  const admin=context.roleHints.platformAdmin,owner=context.roleHints.owner;
  let content:React.ReactNode=undefined;
  if(module==="tenants"&&(admin||owner)){if(section==="1"&&admin)content=<Link className="tile section-tile" href="/management">ورود به مدیریت مرکزی مشتریان</Link>;if(section==="2")content=<><CenterList items={await centers(session,context.tenantId,page)} page={page}/><section className="management-card"><CenterForm/></section></>}
@@ -22,6 +24,7 @@ export default async function Page({params,searchParams}:{params:Promise<{module
  if(context.modules.accessControl===true&&section==="4"){const [list,roleList,centerList]=await Promise.all([assignments(session,context.tenantId,page),roles(session,context.tenantId),centers(session,context.tenantId,1)]);content=<><section className="management-card"><h2>تخصیص‌های دسترسی</h2><div className="management-table-wrap"><table className="management-table"><thead><tr><th>عضو</th><th>نقش</th><th>محدوده</th><th>عملیات</th></tr></thead><tbody>{list.map(a=><tr key={a.id}><td>{a.userId}</td><td>{roleList.find(r=>r.id===a.roleId)?.name??a.roleId}</td><td>{a.centerId?(centerList.find(c=>c.publicId===a.centerId)?.name??a.centerId):"کل سازمان"}</td><td><RevokeForm id={a.id}/></td></tr>)}</tbody></table>{list.length===0&&<p>موردی برای نمایش نیست.</p>}</div><Pagination page={page} count={list.length}/></section><section className="management-card"><AssignmentForm roles={roleList} centers={centerList}/></section></>}
  if(context.modules.accessControl===true&&section==="5"){const list=await audit(session,context.tenantId,page);content=<section className="management-card"><h2>سوابق تغییر دسترسی‌ها</h2><div className="management-table-wrap"><table className="management-table"><thead><tr><th>زمان (UTC)</th><th>عملیات</th><th>عامل</th><th>کاربر هدف</th><th>شناسه منبع</th></tr></thead><tbody>{list.map(a=><tr key={a.id}><td dir="ltr">{a.createdUtc}</td><td>{a.action}</td><td>{a.actorId}</td><td>{a.subjectUserId??"—"}</td><td dir="ltr">{a.resourceId}</td></tr>)}</tbody></table>{list.length===0&&<p>موردی برای نمایش نیست.</p>}</div><Pagination page={page} count={list.length}/></section>}
  }
+ if(module==="media"&&(admin||owner)&&context.modules.library===true){if(section==="1"){const status=statuses.some(x=>x===q.status)?q.status!:"all";content=<Studio items={await contents(session,context.tenantId,page,status)} page={page} status={status}/>;}if(section==="2")content=<CategoryStudio items={await categories(session,context.tenantId,page)} page={page}/>;}
  return <Workspace account={session.displayName} access={context.roleHints} enabled={context.modules} moduleId={module} sectionId={section}>{content}</Workspace>;
 }
 
