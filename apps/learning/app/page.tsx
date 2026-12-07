@@ -1,0 +1,1 @@
+import {GraduationCap} from "lucide-react";export default function Page(){return <main><GraduationCap size={64}/><h1>آکادمی کیان</h1><p>پایه پورتال آموزش؛ اتصال دوره‌ها در فاز آموزش انجام می‌شود.</p></main>}
