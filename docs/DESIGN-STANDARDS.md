@@ -13,3 +13,5 @@ Use a distinct education-focused visual system, with clear course discovery, enr
 
 ## Acceptance and CI
 Before advancing a package, require successful GitHub Actions shared-package typechecks, workspace typecheck and production builds. Keep strict type checking enabled. Add focused behavioral and browser tests as real screens are developed. Visual quality requires browser review at desktop and mobile sizes; a green compiler build alone is insufficient. New packages must declare their own dependencies and types, rather than relying on application-local node_modules. Record known limitations. No secrets or bearer tokens in localStorage. Lockfile is still pending; CI resolution is not yet fully reproducible.
+
+F02-Premium candidate: upgraded workspace surfaces and tile styling; real nested section routes, breadcrumb hierarchy, keyboard search (Ctrl/Cmd+K on workspace), existing favorites and theme preferences. Section destinations explicitly remain placeholders until operational screens are connected. Browser visual/accessibility testing not yet performed; CI must pass before next feature package.
