@@ -4,5 +4,11 @@
   "private": true,
   "exports": {
     ".": "./index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
   }
 }

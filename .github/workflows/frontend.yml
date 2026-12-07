@@ -18,5 +18,11 @@ jobs:
           node-version: '22'
       - run: corepack enable
       - run: pnpm install --no-frozen-lockfile
-      - run: pnpm typecheck
-      - run: pnpm build
+      - name: Validate shared UI package
+        run: pnpm --filter @kian/ui typecheck
+      - name: Validate shared API client
+        run: pnpm --filter @kian/api-client typecheck
+      - name: Typecheck all workspaces
+        run: pnpm typecheck
+      - name: Production build
+        run: pnpm build

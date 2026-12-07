@@ -16,3 +16,5 @@ pnpm build
 Admin localhost:3000, portal :3001, learning :3002. Commit generated lockfile after initial install verification; CI presently resolves dependencies without a lockfile. Tailwind/shadcn, real session/BFF, locale switching and API integration are planned, not installed yet. Never store bearer tokens in browser localStorage or commit secrets.
 
 F02: Tailwind 4 PostCSS in admin, shadcn CLI configuration scaffold (actual shadcn components not installed), shared custom primitives, deep-linked module routes, persistent local theme and pinned modules, profile/notification preview panels. Only non-sensitive UI preferences use localStorage. No real login/authorization yet. CI #2 passed before this change; current CI pending.
+
+Design requirement: all administrative menu levels must be tile-based; see [KIAN design standards](docs/DESIGN-STANDARDS.md). F02 compatibility fix: shared packages declare their own compiler/type dependencies and run dedicated strict checks before app builds. CI #3 failed due to missing React declarations in the UI workspace; the corrective commit requires CI verification.
