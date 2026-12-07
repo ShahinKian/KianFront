@@ -14,7 +14,8 @@
     "react-dom": "19.2.4",
     "lucide-react": "0.482.0",
     "@fontsource-variable/vazirmatn": "5.2.6",
-    "@kian/ui": "workspace:*"
+    "@kian/ui": "workspace:*",
+    "server-only": "0.0.1"
   },
   "devDependencies": {
     "typescript": "5.9.3",
