@@ -14,3 +14,5 @@ pnpm typecheck
 pnpm build
 ```
 Admin localhost:3000, portal :3001, learning :3002. Commit generated lockfile after initial install verification; CI presently resolves dependencies without a lockfile. Tailwind/shadcn, real session/BFF, locale switching and API integration are planned, not installed yet. Never store bearer tokens in browser localStorage or commit secrets.
+
+F02: Tailwind 4 PostCSS in admin, shadcn CLI configuration scaffold (actual shadcn components not installed), shared custom primitives, deep-linked module routes, persistent local theme and pinned modules, profile/notification preview panels. Only non-sensitive UI preferences use localStorage. No real login/authorization yet. CI #2 passed before this change; current CI pending.
